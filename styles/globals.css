@@ -253,10 +253,10 @@ body.pages-on.detail #pnav{opacity:1;pointer-events:auto}
 .abView .fgrid{left:var(--c2)!important;right:var(--m)!important;width:auto!important;height:var(--h)!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;grid-template-rows:repeat(5,minmax(0,1fr))!important;grid-auto-rows:auto!important;gap:var(--g)!important;justify-content:stretch!important;align-content:stretch!important}
 .cx img.cbg[src="img/cl-concept2.jpg"]{--w:123.2vw;inset:auto!important;width:var(--w)!important;height:calc(var(--w)/1.8507)!important;max-width:none!important;object-fit:fill!important;left:calc(var(--m) - var(--w)*.0977 + (123.2vw - min(var(--w),123.2vw))*0)!important;top:calc(50% - var(--w)/1.8507*.5)!important;box-shadow:0 0 0 100vmax #0a2d47}
 
-.pEnd{background:#000;color:#fff}
-.pEnd .lf{z-index:1}
-.pEnd .em b{font-weight:700}
-.pEnd .en.rv{transition-delay:.15s}
+/* the last page is see-through: the live main screen (stitch object, halftone, project cycling) runs behind it */
+#pages section.pEnd{background:transparent}
+.pEnd::before{display:none}
+body.pages-on.endMode #pnav{opacity:1;pointer-events:auto}
 .pEnd .lf{position:absolute;left:0;top:0;bottom:0;width:50vw}
 .pEnd .em{position:absolute;left:var(--m);top:var(--top);margin:0;font-size:clamp(13px,1.75vh,20px);line-height:2.6vh;display:flex;flex-direction:column}
 .pEnd .en{position:absolute;left:var(--m);bottom:calc(100vh - var(--bot2) - 1vh);margin:0;font-weight:700;font-size:min(6.6vw,7.8vh);line-height:1;letter-spacing:-.04em;white-space:nowrap}
