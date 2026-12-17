@@ -439,6 +439,9 @@ body.pages-on #pages{visibility:visible}
 .lgFlow .st,.clFlow .st{position:absolute;top:var(--top2);width:22.66vw;transform-origin:50% 40%;transition:opacity .7s,transform .9s cubic-bezier(.2,.7,.2,1),filter .7s}
 .lgFlow .st figure,.clFlow .st figure{margin:0;height:72vh;border-radius:2.6vh;overflow:hidden}
 .lgFlow .st img,.clFlow .st img{width:100%;height:100%;object-fit:cover}
+/* Closie flow pictures are mobile screens (318x695): the frame keeps that shape instead of stretching to the column */
+.clFlow .st{--fh:min(72vh,calc(22.66vw/.4576))}
+.clFlow .st figure{height:var(--fh);width:calc(var(--fh)*.4576)}
 .lgFlow .st h3,.clFlow .st h3{margin:2.4vh 0 1.4vh;font-size:clamp(13px,1.85vh,22px);font-weight:400;opacity:.6}
 .lgFlow .st p,.clFlow .st p{margin:0;font-size:clamp(12px,1.6vh,19px);line-height:2.4vh;word-break:keep-all}
 .clTopic figure{position:absolute;top:var(--top2);height:66vh;width:46.4vw;margin:0;border-radius:2.6vh;overflow:hidden;opacity:0;transform:translateY(4vh);transition:opacity .9s,transform 1.1s cubic-bezier(.2,.7,.2,1)}
