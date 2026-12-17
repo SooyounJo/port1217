@@ -243,10 +243,11 @@ body.pages-on.detail #pnav{opacity:1;pointer-events:auto}
 .pEx .fgrid{background:none!important;border-radius:0!important;display:grid;grid-template-columns:repeat(6,min(calc((70.1vw - 5*.6vw)/6),calc((84vh - 4*.6vw)/5)));grid-auto-rows:min(calc((70.1vw - 5*.6vw)/6),calc((84vh - 4*.6vw)/5));gap:.6vw;justify-content:end;align-content:end;overflow:visible!important}
 .pEx .fgrid img{width:100%!important;height:100%!important;object-fit:cover;border-radius:1vh;transform:none!important}
 /* left column keeps the photos' own shapes: mute-vw-a is 920x1244 (portrait), mute-vw-b is 920x516 (landscape) */
-.abView{--c:calc((84vh - 2.4vw)/5);--gw:calc(var(--c)*6 + 3vw);--lw:calc(95.2vw - var(--gw) - 1.2vw);--ra:1.3522;--rb:.5609;--w:min(var(--lw),calc((84vh - 1.6vh)/(var(--ra) + var(--rb))));--gx:max(var(--m),calc((100vw - var(--w) - 1.2vw - var(--gw))/2))}
-.abView .f1{left:var(--gx)!important;width:var(--w)!important;height:calc(var(--w)*var(--ra))!important}
-.abView .f2{left:var(--gx)!important;width:var(--w)!important;top:calc(var(--top2) + var(--w)*var(--ra) + 1.6vh)!important;height:calc(var(--w)*var(--rb))!important}
-.abView .fgrid{left:auto!important;right:var(--gx);width:var(--gw)!important;height:84vh!important;grid-template-columns:repeat(6,var(--c))!important;grid-auto-rows:var(--c)!important;align-content:start!important}
+/* the photos fill the first page column; the thumbnail grid runs from the second column line to the right margin, same height as the photos */
+.abView{--g:1.2vw;--ra:1.3522;--rb:.5609;--w:min(calc(var(--c2) - var(--m) - var(--g)),calc((84vh - var(--g))/(var(--ra) + var(--rb))));--h:calc(var(--w)*(var(--ra) + var(--rb)) + var(--g))}
+.abView .f1{left:var(--m)!important;width:var(--w)!important;height:calc(var(--w)*var(--ra))!important}
+.abView .f2{left:var(--m)!important;width:var(--w)!important;top:calc(var(--top2) + var(--w)*var(--ra) + var(--g))!important;height:calc(var(--w)*var(--rb))!important}
+.abView .fgrid{left:var(--c2)!important;right:var(--m)!important;width:auto!important;height:var(--h)!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;grid-template-rows:repeat(5,minmax(0,1fr))!important;grid-auto-rows:auto!important;gap:var(--g)!important;justify-content:stretch!important;align-content:stretch!important}
 .cx img.cbg[src="img/cl-concept2.jpg"]{--w:123.2vw;inset:auto!important;width:var(--w)!important;height:calc(var(--w)/1.8507)!important;max-width:none!important;object-fit:fill!important;left:calc(var(--m) - var(--w)*.0977 + (123.2vw - min(var(--w),123.2vw))*0)!important;top:calc(50% - var(--w)/1.8507*.5)!important;box-shadow:0 0 0 100vmax #0a2d47}
 
 .pEnd{background:#000;color:#fff}
