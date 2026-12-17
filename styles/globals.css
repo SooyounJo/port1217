@@ -196,7 +196,10 @@ body.pages-on.detail #pnav{opacity:1;pointer-events:auto}
 .swf .pin{position:sticky;top:0;height:100vh;overflow:hidden}
 .swf figure{position:absolute;top:var(--top2);height:72.1vh;margin:0;border-radius:2.6vh;overflow:hidden;background:#111;opacity:0;transform:translateY(6vh);filter:blur(14px);transition:opacity 1s ease,transform 1.3s cubic-bezier(.2,.7,.2,1),filter 1.1s ease}
 .swf.in figure{opacity:1;transform:none;filter:none}
-.swf .sf0{left:var(--m);width:46vw}.swf .sf1{left:50vw;width:47.6vw;transition-delay:.12s}
+/* flow pictures are near-square (left 1766x1558, right 1828x1558): the frames keep that shape so nothing is cropped */
+.swf{--fh:min(72.1vh,calc(46vw/1.134))}
+.swf figure{height:var(--fh)}
+.swf .sf0{left:var(--m);width:calc(var(--fh)*1.134)}.swf .sf1{left:50vw;width:calc(var(--fh)*1.173);transition-delay:.12s}
 .swf figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;filter:blur(16px);transform:scale(1.04);transition:opacity .8s ease,filter .9s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .swf figure img.on{opacity:1;filter:none;transform:none}
 .swf .sc0,.swf .sc1{position:absolute;top:var(--bot2);width:22vw;height:12vh;padding-left:.9vw;border-left:1px solid rgba(255,255,255,.35)}
